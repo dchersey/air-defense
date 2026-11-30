@@ -288,6 +288,7 @@ struct PanelView: View {
     VStack(alignment: .leading, spacing: 13) {
       Header(model: model)
       StatusBanner(model: model)
+      ReclaimAudioRow(model: model)
       watchZones
       ActivityStrip(model: model)
       if model.routeProfile != "basic" {
@@ -324,15 +325,37 @@ struct PanelView: View {
     HStack(spacing: 4) {
       FooterButton(title: "Settings", icon: "gearshape") { showSettings = true }
       FooterButton(title: "Edit zones", icon: "map") { showEditor = true }
-      if model.headphonesConnected && !model.headphonesAreMacOutput {
-        FooterButton(title: "Reclaim", icon: "headphones") { model.reclaimAirPods() }
-          .disabled(model.reclaiming)
-          .help("ANC control is available. Bring audio playback back to this Mac only if wanted.")
-      }
+
       Spacer()
       FooterButton(title: "Quit", icon: "power", hoverTint: Palette.stop) {
         NSApplication.shared.terminate(nil)
       }
+    }
+  }
+}
+
+/// Audio ownership is independent of ANC control and monitoring sessions.
+struct ReclaimAudioRow: View {
+  let model: StatusModel
+
+  var body: some View {
+    if model.headphonesConnected && !model.headphonesAreMacOutput {
+      HStack(spacing: 10) {
+        Image(systemName: "headphones").foregroundStyle(Palette.accent)
+        VStack(alignment: .leading, spacing: 3) {
+          Text("AirPods audio is on another device").font(.adMono).foregroundStyle(Palette.ink)
+          Text("Bring playback back to this Mac").font(.adMono).foregroundStyle(Palette.ink2)
+        }
+        Spacer(minLength: 0)
+        Button { model.reclaimAirPods() } label: {
+          Text(model.reclaiming ? "Reclaiming…" : "Reclaim")
+        }
+        .buttonStyle(ChipButton())
+        .disabled(model.reclaiming)
+        .help("Switch AirPods audio to this Mac. ANC control works without reclaiming.")
+      }
+      .padding(10)
+      .background(RoundedRectangle(cornerRadius: 8).fill(Palette.accentSoft))
     }
   }
 }
