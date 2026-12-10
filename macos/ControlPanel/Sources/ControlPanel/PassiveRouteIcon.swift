@@ -28,7 +28,8 @@ struct PassiveRouteIcon {
     case .low: tint = NSColor(srgbRed: 1, green: 0.74, blue: 0.22, alpha: 1)
     case .high: tint = NSColor(srgbRed: 0.39, green: 0.67, blue: 1, alpha: 1)
     case .river: tint = NSColor(srgbRed: 0x4A/255.0, green: 0x9A/255.0, blue: 0x78/255.0, alpha: 1)
-    case .direct: tint = NSColor(srgbRed: 0x7B/255.0, green: 0x6C/255.0, blue: 0xAE/255.0, alpha: 1)
+    // Retain the purple hue with the high-approach icon’s saturation and brightness.
+    case .direct: tint = NSColor(srgbRed: 0.528636, green: 0.39, blue: 1, alpha: 1)
     }
     let base = NSImage(systemSymbolName: "airplane", accessibilityDescription: "\(fill) approach\(departures ? ", noisy departures" : "")") ?? NSImage()
     let weight = NSImage.SymbolConfiguration(pointSize: 14, weight: .bold)
